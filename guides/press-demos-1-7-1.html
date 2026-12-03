@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonus 1.7.1 press demos for iPhone and Apple Watch</title>
+  <meta name="description" content="Two short Tonus demos for editors, with original screenshots from the French iPhone and Japanese Apple Watch interfaces.">
+  <link rel="canonical" href="https://nikrev.github.io/tonus/guides/press-demos-1-7-1.html">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .demos-nav { margin: 18px 0 0; }
+    .demo-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 18px 0; }
+    .demo-video { display: block; width: 100%; max-height: 480px; border-radius: 12px; background: var(--text); }
+    .demo-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .demo-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .demo-media p { margin: 8px 0 0; }
+    @media (max-width: 580px) {
+      .demo-media { grid-template-columns: minmax(0, 1fr); }
+      .demo-shots { max-width: 330px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero guide-hero">
+    <div class="wrap">
+      <img src="../icon.png" width="68" height="68" alt="">
+      <div>
+        <h1>Tonus 1.7.1 press demos</h1>
+        <p>iPhone and Apple Watch · Nikita Revin, developer</p>
+        <nav class="top demos-nav" aria-label="Press materials">
+          <a lang="fr" href="#fr">Démo iPhone</a>
+          <a lang="ja" href="#ja">Apple Watchのデモ</a>
+          <a href="#editorial-use">Editorial use</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card guide" lang="fr" id="fr" aria-labelledby="fr-title">
+      <h2 id="fr-title">Cinq minutes sans sauts sur iPhone</h2>
+      <p>Depuis l’accueil de Tonus, ouvrez « Un entraînement rapide sans plan ». Choisissez « 5 min », puis « Appartement calme ». Au démarrage, le minuteur s’affiche sur « Extensions des mollets ». La séance rapide s’ajoute au Journal une fois terminée. La séance de 20 minutes du Coach flexible reste disponible.</p>
+      <p class="muted">Tonus 1.7.1 (build 25), interface française (fr-FR). Simulateur iPhone 17 Pro Max, données de démonstration. Captures originales, 30 novembre 2026.</p>
+      <div class="demo-media">
+        <div>
+          <video class="demo-video" controls playsinline preload="metadata" aria-label="Du choix de la séance au minuteur du premier exercice">
+            <source src="../assets/press/tonus-1.7.1/iphone-five-minutes-fr.mp4" type="video/mp4">
+          </video>
+          <p><a href="../assets/press/tonus-1.7.1/iphone-five-minutes-fr.mp4" download>Télécharger la vidéo (MP4, 25 s)</a></p>
+        </div>
+        <div>
+          <div class="demo-shots">
+            <a href="../assets/guides/quick-five-choose-fr-1-7-1.png"><img src="../assets/guides/quick-five-choose-fr-1-7-1.png" width="1320" height="2868" alt="Écran de sélection avec 5 min et Appartement calme cochés"></a>
+            <a href="../assets/guides/quick-five-active-fr-1-7-1.png"><img src="../assets/guides/quick-five-active-fr-1-7-1.png" width="1320" height="2868" alt="Minuteur à 0:33 sur Extensions des mollets"></a>
+          </div>
+          <p class="muted">Choix de la séance et minuteur en cours. Cliquez sur les captures pour ouvrir les PNG d’origine.</p>
+        </div>
+      </div>
+      <p><a href="quick-workout-keeps-plan-fr.html">Déroulé et captures du Journal</a> · <a href="https://apps.apple.com/fr/app/id6793913378?pt=126798146&amp;ct=tonus_press_fr_20261203&amp;mt=8">App Store France</a></p>
+      <p class="muted">Pour un article sur Tonus, vous pouvez citer les informations et utiliser la vidéo et les captures d’origine. Crédit « Tonus / Nikita Revin ». Conservez la mention de la langue, de la version et du simulateur de démonstration.</p>
+    </section>
+
+    <section class="card guide" lang="ja" id="ja" aria-labelledby="ja-title">
+      <h2 id="ja-title">Apple Watchで5分のトレーニングを始める</h2>
+      <p>Apple WatchでTonusを開き、「短時間」にある「5分」のカードをタップします。カードには「iPhoneなしで」と表示されています。最初の種目は「カーフレイズ」で、画面にタイマーが出ます。動画では種目の切り替えと「休憩」のタイマーも確認できます。</p>
+      <p class="muted">Tonus 1.7.1（ビルド25）の日本語画面（ja-JP）。iPhoneとペアリングしていないApple Watch Series 11のシミュレータで撮影しました。デモ用のデータを使用。2026年12月1日撮影。</p>
+      <div class="demo-media">
+        <div>
+          <video class="demo-video" controls playsinline preload="metadata" aria-label="Apple Watchで5分のトレーニングを選択し、タイマーが始まる様子">
+            <source src="../assets/press/tonus-1.7.1/watch-five-minutes-ja.mp4" type="video/mp4">
+          </video>
+          <p><a href="../assets/press/tonus-1.7.1/watch-five-minutes-ja.mp4" download>動画をダウンロード（MP4、24秒）</a></p>
+        </div>
+        <div>
+          <div class="demo-shots">
+            <a href="../assets/press/tonus-1.7.1/watch-choose-five-ja.png"><img src="../assets/press/tonus-1.7.1/watch-choose-five-ja.png" width="416" height="496" alt="「短時間」にある「5分」「iPhoneなしで」のカード"></a>
+            <a href="../assets/press/tonus-1.7.1/watch-timer-ja.png"><img src="../assets/press/tonus-1.7.1/watch-timer-ja.png" width="416" height="496" alt="「カーフレイズ」のタイマーが0:32を表示"></a>
+          </div>
+          <p class="muted">「5分」の選択画面と動作中のタイマー。画像をクリックすると元のPNGが開きます。</p>
+        </div>
+      </div>
+      <p><a href="https://apps.apple.com/jp/app/id6793913378?pt=126798146&amp;ct=tonus_press_ja_20261203&amp;mt=8">日本のApp Store</a></p>
+      <p class="muted">Tonusを紹介する編集記事では、このページの情報を引用し、動画と画像をそのまま掲載できます。出典「Tonus / Nikita Revin」と、画面の言語・バージョン・シミュレータでのデモであることを明記してください。</p>
+    </section>
+
+    <section class="card guide" id="editorial-use" aria-labelledby="editorial-title">
+      <h2 id="editorial-title">Editorial use</h2>
+      <p>You may quote the app facts and use the original clips and screenshots on this page to cover Tonus. Credit “Tonus / Nikita Revin” and keep the interface language, app version and simulator demo noted in the caption.</p>
+      <p>The iPhone recording shows the French no-jump workout starting. The Apple Watch recording shows the Japanese built-in workout starting on an unpaired simulator. Both recordings are silent. Plans and written instructions work offline. Online exercise videos require internet access, and external video services may show ads.</p>
+      <p><a href="mailto:nik007rev@gmail.com">Contact Nikita Revin</a> · <a href="iphone-workout-apple-watch-en.html">Separate guide for a paired iPhone and Apple Watch</a></p>
+    </section>
+  </main>
+  <footer>© 2026 Nikita Revin · <a href="../privacy.html">Privacy Policy</a></footer>
+</body>
+</html>
