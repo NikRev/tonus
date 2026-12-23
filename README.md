@@ -18,7 +18,9 @@ The website includes localized screenshots of the published app:
 - Support: https://nikrev.github.io/tonus/
 - Privacy Policy: https://nikrev.github.io/tonus/privacy.html
 
-Screenshots were retrieved from Apple's public App Store listing on 13 October 2026 and match the publicly verified version 1.4. They are hosted locally in assets/screenshots/.
+On 23 December 2026 the six product pages were checked against the public Tonus 1.8 listing in each storefront. The icon and three screenshots per language in assets/home/ come from those App Store listings. Earlier versions in assets/screenshots/ are retained for existing guides. The winter illustration is artwork for the website.
+
+The workout preview matches the standard 35-second work and 15-second rest intervals in QuickWorkoutService. A copied URL contains only the duration and workout style. No personal workout history is included. Each localized page works without JavaScript and includes a direct App Store link. The interactive preview and QR dialog are optional.
 
 Product guides and press facts: https://nikrev.github.io/tonus/guides/index-en.html
 
