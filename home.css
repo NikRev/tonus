@@ -159,3 +159,27 @@ fieldset :checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
   .gallery{padding:43px 0}.gallery p{font-size:14px}.resources{padding:15px 0 26px;font-size:16px}.resources a.more{display:flex;margin:14px 0 0}
 }
 @media(max-width:370px){.topbar{gap:9px}.brand{gap:6px;font-size:22px}.brand img{width:32px;height:32px}.translations summary{font-size:13px;padding:6px 9px}.menu{font-size:13px}}
+/* Sharing a selected workout needs no account or extra page load. */
+.share-tools,.poster-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.share-tools{margin-top:22px;gap:10px 18px}
+.home .share-tools button,.home .poster-buttons button,.home .poster-buttons a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;line-height:1.28;gap:8px;font-size:16px;font-weight:650;letter-spacing:-.012em}
+.home .share-tools .copy-plan{margin:0;padding:8px 0}
+.home .share-url,.home .card-open,.home .poster-buttons a,.home .poster-send{background:#f9e3e5;color:#8f1b49;border-radius:14px;padding:12px 15px;text-align:center;text-decoration:none}
+.home .share-url,.home .poster-send{color:white;background:#9c1b4e}
+.home .card-open:hover,.home .poster-buttons a:hover{background:#fbd5da}
+.home .share-url:hover,.home .poster-send:hover{background:#781039}
+.home .share-notice,.home .poster-notice{margin:8px 0;color:#7e3554;font-size:15px;line-height:1.4}
+.home .share-tools button:disabled,.home .poster-buttons button:disabled{opacity:.65}
+#workout-poster{width:min(94vw,480px);max-width:94vw;background:var(--bg);color:var(--ink);border:0;border-radius:24px;padding:16px;margin:auto;max-height:94vh;max-height:94dvh;overscroll-behavior:contain}
+#workout-poster::backdrop{background:#180e1fbd}
+#workout-poster form{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 0 10px 4px;margin:0}
+#workout-poster h2{color:inherit;font-size:21px;line-height:1.1;margin:0}
+#workout-poster .close{display:grid;place-items:center;flex:none;width:44px;height:44px;background:white;color:var(--ink);border-radius:50%}
+.poster-image{margin:auto;max-width:min(100%,51vh);max-width:min(100%,51dvh);border-radius:16px;overflow:hidden}
+.poster-image[aria-busy=true]{background:var(--accent-soft);aspect-ratio:4/5}
+.poster-image img{display:block;width:100%;height:auto}
+.poster-image[aria-busy=true] img{opacity:0}
+.poster-buttons{margin-top:14px;gap:9px;justify-content:center;align-items:stretch}
+.poster-buttons>*{flex:1}
+@media (max-width:420px){.share-tools{gap:7px 12px}.home .share-tools button,.home .poster-buttons a,.home .poster-buttons button{font-size:15px}.home .share-url,.home .card-open{padding:10px 12px}#workout-poster{padding:12px}.poster-buttons{margin-top:10px}.home .poster-buttons>*{padding:10px}}
+@media (max-height:520px) and (orientation:landscape){#workout-poster{width:93vw;max-width:680px}#workout-poster[open]{display:grid;grid-template-columns:1fr .95fr;gap:12px;align-items:center}.poster-image{grid-row:1/4;max-width:67vh}.home .poster-buttons{flex-direction:column;margin:0}.poster-buttons>*{width:100%}}

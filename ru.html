@@ -14,7 +14,12 @@
 <meta property="og:title" content="Тонус — тренировки дома на 5, 10 или 20 минут">
 <meta property="og:description" content="Выберите занятие дома на 5, 10 или 20 минут. Начните с упражнений без прыжков, стоя или без оборудования и следите за прогрессом на iPhone.">
 <meta property="og:url" content="https://nikrev.github.io/tonus/ru.html">
-<meta property="og:image" content="https://nikrev.github.io/tonus/assets/home/app18.jpg">
+<meta property="og:image" content="https://nikrev.github.io/tonus/assets/workouts/Tonus-ru-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tonus · Домашние тренировки · Без прыжков · 5, 10 или 20 минут · Бесплатно для iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nikrev.github.io/tonus/assets/workouts/Tonus-ru-home.jpg"><meta name="twitter:image:alt" content="Tonus · Домашние тренировки · Без прыжков · 5, 10 или 20 минут · Бесплатно для iPhone">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Тонус: тренировки дома", "url": "https://nikrev.github.io/tonus/ru.html", "operatingSystem": "iOS 17.0 or later", "applicationCategory": "HealthApplication", "downloadUrl": "https://apps.apple.com/app/id6793913378", "inLanguage": "ru", "description": "Выберите занятие дома на 5, 10 или 20 минут. Начните с упражнений без прыжков, стоя или без оборудования и следите за прогрессом на iPhone.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}, "softwareVersion": "1.8", "image": "https://nikrev.github.io/tonus/assets/home/app18.jpg", "screenshot": ["https://nikrev.github.io/tonus/assets/home/ru-quick.jpg", "https://nikrev.github.io/tonus/assets/home/ru-watch.jpg", "https://nikrev.github.io/tonus/assets/home/ru-progress.jpg"]}</script>
 <link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css">
 <meta name="apple-itunes-app" content="app-id=6793913378">
@@ -50,7 +55,11 @@
 <form id="choices" hidden>
 <fieldset class="length"><legend>Длительность</legend><div><label><input type="radio" name="t" value="5" checked><span>5 мин</span></label><label><input type="radio" name="t" value="10"><span>10 мин</span></label><label><input type="radio" name="t" value="20"><span>20 мин</span></label></div></fieldset>
 <fieldset class="mode"><legend>Формат</legend><div><label><input type="radio" name="s" value="quiet" checked><span>Тихая квартира</span></label><label><input type="radio" name="s" value="standing"><span>Всё стоя</span></label><label><input type="radio" name="s" value="noEquipment"><span>Только ты</span></label></div></fieldset>
-<button type="button" class="copy-plan" data-done="Ссылка скопирована"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Скопировать пример</span></button>
+<div class="share-tools" data-subject="Тренировка дома">
+<button class="share-url" type="button" hidden aria-label="Поделиться ссылкой"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 9H4v12h16V9h-2"/></svg>Поделиться</button>
+<button class="card-open" aria-haspopup="dialog" type="button" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>Карточка занятия</button>
+<button type="button" class="copy-plan" data-done="Ссылка скопирована"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Скопировать ссылку</span></button>
+</div><p class="share-notice" hidden role="status">Скопируйте ссылку или сохраните карточку.</p>
 <input class="fallback" hidden aria-label="Ссылка на пример" readonly>
 </form>
 </div>
@@ -64,6 +73,12 @@
 <section class="gallery" id="app-screens"><div class="wide"><h2>Как выглядит «Тонус» на iPhone</h2><div class="photos"><figure><img src="assets/home/ru-quick.jpg" width="459" height="998" alt="Быстрый старт" loading="lazy" decoding="async"><figcaption>Быстрый старт</figcaption></figure><figure><img src="assets/home/ru-watch.jpg" width="459" height="998" alt="Тренировка с Apple Watch" loading="lazy" decoding="async"><figcaption>Тренировка с Apple Watch</figcaption></figure><figure><img src="assets/home/ru-progress.jpg" width="459" height="998" alt="История занятий" loading="lazy" decoding="async"><figcaption>История занятий</figcaption></figure></div><p>Снимки из App Store для версии 1.8. На экране показаны примеры данных.</p></div></section>
 <div class="wide resources"><section class="card highlights"><h2>Упражнения и планы</h2><ul><li>Видео упражнений и текстовые подсказки по технике</li><li>Таймеры отдыха и история занятий</li><li>«14 дней в тонусе»: шесть тренировок и дни отдыха</li><li>Без регистрации и подписок</li></ul><p class="muted compatibility">Для iPhone с iOS 17 или новее. Планы и текстовые инструкции работают без интернета. Для онлайн-видео нужен интернет; внешние видеосайты могут показывать рекламу.</p></section>
 <section class="card" id="guides"><h2>Как пользоваться Тонусом</h2><ul><li><a href="guides/choose-ru.html">Домашние тренировки без подписки: что проверить в приложении</a></li><li><a href="guides/offline-ru.html">Тонус без интернета: планы, видео и личные данные</a></li><li><a href="guides/flexible-ru.html">Что происходит с планом из 12 занятий, если пропустить день</a></li></ul><a href="guides/press-ru.html">Для редакций</a><a class="more" href="guides/index-ru.html">Все инструкции <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<dialog id="workout-poster" aria-labelledby="poster-title">
+<form method="dialog"><h2 id="poster-title">Карточка занятия</h2><button class="close" type="submit" aria-label="Закрыть" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+<div class="poster-image"></div>
+<p class="poster-notice" data-missing="Загрузить карточку не удалось. Можно скопировать ссылку." role="status" hidden></p>
+<div class="poster-buttons"><button class="poster-send" type="button" hidden>Отправить карточку</button><a class="poster-save" download hidden>Сохранить JPG</a></div>
+</dialog>
 <dialog id="scan" aria-labelledby="scan-title"><form method="dialog"><button class="close" type="submit" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
 <h2 id="scan-title">Откройте ссылку на iPhone</h2><img src="assets/home/ru-qr.png" width="244" height="244" alt="QR"><p>Наведите камеру iPhone на QR-код, чтобы открыть «Тонус» в App Store.</p><a href="https://apps.apple.com/app/id6793913378?pt=126798146&amp;ct=tonus_qr_ru&amp;mt=8">Скачать в App Store</a></dialog>
 

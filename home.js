@@ -17,6 +17,7 @@
   const hasWorkout = times.includes(url.searchParams.get('t')) &&
     plans.some(p => p.id === url.searchParams.get('s'));
   const isShared = hasWorkout && url.searchParams.get('via') !== 'menu';
+  const fromCard = isShared && url.searchParams.get('via') === 'card';
   let copied;
   if (hasWorkout) {
     duration.value = url.searchParams.get('t');
@@ -25,7 +26,7 @@
   if (isShared) {
     document.querySelectorAll('[data-store]').forEach(a => {
       const store = new URL(a.href);
-      store.searchParams.set('ct', 'tonus_share_' + locale.replace('-', '_'));
+      store.searchParams.set('ct', (fromCard ? 'tonus_card_' : 'tonus_share_') + locale.replace('-', '_'));
       a.href = store.toString();
     });
   }
@@ -76,11 +77,14 @@
       }
       const target = planLink(base);
       if (!isShared) target.searchParams.set('via', 'menu');
+      if (fromCard) target.searchParams.set('via', 'card');
       if (section) target.hash = section;
       link.href = target.href;
     }
   }
   function preview() {
+    const alert = qs('.share-notice');
+    if (alert) alert.hidden = true;
     const plan = plans.find(p => p.id === mode.value) || plans[0];
     const choice = Math.max(0, times.indexOf(duration.value));
     if (isShared) heading.textContent = plan.label;
@@ -123,6 +127,119 @@
       switcher.querySelector('summary').focus();
     }
   });
+  if (qs('#workout-poster')) {
+    // Only share the validated public plan. Omit incoming query parameters and personal data.
+    const shareTools = qs('.share-tools');
+    const nativePlan = qs('.share-url');
+    const openCard = qs('.card-open');
+    const posterDialog = qs('#workout-poster');
+    const imageArea = qs('.poster-image');
+    const download = qs('.poster-save');
+    const sendCard = qs('.poster-send');
+    const note = qs('.share-notice');
+    const cardNote = qs('.poster-notice');
+    const canonical = qs('link[rel="canonical"]').href;
+    const brandName = qs('.brand').textContent.trim();
+    const names = new Map([['quiet','quiet'], ['standing','standing'], ['noEquipment','bodyweight']]);
+    let cycle = 0;
+    let fileToSend;
+    const capability = value => {
+      try { return typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(value)); }
+      catch { return false; }
+    };
+    const makeShare = () => {
+      const plan = plans.find(p => p.id === mode.value) || plans[0];
+      const total = qs('#total').textContent;
+      return {
+        title: [brandName, total, plan.label].join(' · '),
+        text: [brandName, shareTools.dataset.subject, plan.label, total, rounds.textContent].join(' · '),
+        url: planLink(canonical).href
+      };
+    };
+    nativePlan.hidden = !capability(makeShare());
+    openCard.hidden = typeof posterDialog.showModal !== 'function';
+    nativePlan.addEventListener('click', async () => {
+      const current = makeShare();
+      try {
+        nativePlan.disabled = true;
+        await navigator.share(current);
+      } catch (error) {
+        if (error.name !== 'AbortError' && makeShare().url === current.url) note.hidden = false;
+      } finally { nativePlan.disabled = false; }
+    });
+    async function loadCard() {
+      const selected = names.get(mode.value);
+      const time = duration.value;
+      if (!selected || !times.includes(time)) return;
+      const generation = ++cycle;
+      fileToSend = null;
+      const title = makeShare().title;
+      const name = ['Tonus',locale,time,selected].join('-') + '.jpg';
+      const src = new URL('assets/workouts/' + name, location.href);
+      const img = new Image(1080, 1350);
+      img.alt = title + '. ' + [...card.querySelectorAll('li span')].map(e => e.textContent).join(', ');
+      imageArea.replaceChildren(img);
+      download.download = name;
+      download.href = src.href;
+      sendCard.hidden = download.hidden = cardNote.hidden = true;
+      imageArea.setAttribute('aria-busy','true');
+      posterDialog.showModal();
+      try {
+        img.src = src.href;
+        await img.decode();
+        if (generation !== cycle || !posterDialog.open) return;
+        if (img.naturalWidth !== 1080 || img.naturalHeight !== 1350) throw new Error('card size');
+        imageArea.setAttribute('aria-busy','false');
+        download.hidden = false;
+      } catch {
+        if (generation !== cycle || !posterDialog.open) return;
+        imageArea.setAttribute('aria-busy','false');
+        imageArea.replaceChildren();
+        cardNote.textContent = cardNote.dataset.missing;
+        cardNote.hidden = false;
+        return;
+      }
+      // Prepare the selected file on demand. Share only inside a subsequent user gesture.
+      if (!navigator.canShare || !navigator.share || typeof File !== 'function' || src.protocol === 'file:') return;
+      try {
+        const result = await fetch(src, {mode:'same-origin', cache:'force-cache'});
+        if (!result.ok || result.redirected) return;
+        const data = await result.blob();
+        if (data.type !== 'image/jpeg' || !data.size || generation !== cycle || !posterDialog.open) return;
+        const file = new File([data],name,{type:'image/jpeg'});
+        if (capability({files:[file]})) {
+          fileToSend = file;
+          sendCard.hidden = false;
+        }
+      } catch { /* Saving the original JPEG is still available. */ }
+    }
+    openCard.addEventListener('click',loadCard);
+    sendCard.addEventListener('click', async () => {
+      if (!fileToSend || !posterDialog.open) return;
+      const generation = cycle;
+      try {
+        sendCard.disabled = true;
+        await navigator.share({files:[fileToSend]});
+      } catch (error) {
+        if (generation === cycle && error.name !== 'AbortError') {
+          cardNote.textContent = note.textContent;
+          cardNote.hidden = false;
+        }
+      } finally { sendCard.disabled = false; }
+    });
+    posterDialog.addEventListener('close', () => {
+      if (posterDialog.open) return;
+      ++cycle;
+      fileToSend = null;
+      imageArea.replaceChildren();
+      download.removeAttribute('href');
+    });
+    posterDialog.addEventListener('click', e => {
+      if (e.target !== posterDialog) return;
+      const r = posterDialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) posterDialog.close();
+    });
+  }
   const scan = qs('#scan');
   if (typeof scan.showModal === 'function') {
     qs('.qr-open').hidden = false;
