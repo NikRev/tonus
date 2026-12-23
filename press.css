@@ -1,0 +1,58 @@
+/* Tonus newsroom */
+body{margin:0;background:#f8f5f2;color:#2d172c;line-height:1.55;-webkit-text-size-adjust:100%}
+.press{--accent:#a32b64;--text:#2d172c;--soft:#f7ecf2;--card:#fff;--muted:#715c69;--line:#eadfe7;overflow-wrap:anywhere}
+.press a{color:inherit;text-underline-offset:.2em}
+.press a:focus-visible{outline:3px solid #bc4792;outline-offset:5px}
+.press .shell{margin:auto;width:min(92%,1090px)}
+.press header{background:#241328;color:#fff4f4;padding:22px 0 0}
+.press .guide-download{margin:0 0 22px}
+.press .guide-download>a{color:#3a1831;text-decoration:none}
+.press .guide-download>a:focus-visible,.press header a:focus-visible{outline-color:#fff}
+.press .guide-brand a{color:inherit;text-decoration:none}
+.press .cover{isolation:isolate;position:relative;overflow:hidden;border-radius:26px;background:#412037;display:grid;grid-template-columns:58% auto}
+.press .art{position:absolute;inset:0;background:linear-gradient(90deg,#391b36 0%,#391b36 35%,#391b36d1 48%,#391b3600 78%),url("assets/home/winter.webp") no-repeat right center/auto 115%;z-index:-1}
+.press .copy{padding:clamp(23px,3.8vw,48px)}
+.press h1,.press h2{color:inherit;text-wrap:balance;letter-spacing:-.03em}
+.press h1{font-size:clamp(35px,4.6vw,57px);font-weight:770;line-height:1.03;margin:12px 0 16px}
+.press .stamp{color:#ffcca7;font-size:14px;letter-spacing:.05em;font-weight:720}
+.press .intro{font-size:clamp(16px,1.8vw,19px);margin:0 0 22px;max-width:31em}
+.press .kit{display:inline-flex;gap:12px;align-items:center;color:#31172b;background:#ffca9e;text-decoration:none;padding:14px 21px;font-weight:680;line-height:1.3;border-radius:16px;max-width:100%}
+.press .kit svg{flex:none}
+.press .kit:hover{background:#ffdfbe}
+.press .inside{display:block;color:#f8dfeb;font-size:14px;margin:12px 0 0}
+.press .langs{display:flex;gap:4px 18px;flex-wrap:wrap;padding:16px 0 21px;font-size:15px}
+.press .langs a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
+.press .langs [aria-current],.press .langs a:hover{color:#ffd2af;text-decoration:underline;text-underline-offset:6px}
+.press h2{font-size:clamp(24px,3vw,34px);line-height:1.16;margin:0 0 18px}
+.press .meta{display:flex;gap:15px;justify-content:space-between;align-items:baseline;margin:35px 0 0;flex-wrap:wrap}
+.press .meta small{font-size:14px;color:var(--muted)}
+.press .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2.4vw,25px)}
+.press figure{min-width:0;margin:0}
+.press figure>a{display:block;box-shadow:0 7px 21px #46274216;border-radius:19px}
+.press figure img{display:block;max-width:100%;width:100%;height:auto;border-radius:inherit}
+.press figcaption{color:var(--text);display:flex;align-items:baseline;gap:6px;justify-content:space-between;padding-top:12px;font-size:17px;font-weight:640}
+.press figcaption a{color:var(--accent);font-weight:650;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.press .details{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.64fr) minmax(0,1fr);align-items:start;gap:22px}
+.press .sheet,.press .card{padding:clamp(22px,3vw,35px);background:#fff;border-radius:24px;box-shadow:none;border:0;margin:0 0 22px}
+.press .sheet p{margin:12px 0}
+.press .facts{list-style:none;padding:0;margin:0}
+.press .facts li{padding:12px 0;border-top:1px solid var(--line);margin:0;line-height:1.44}
+.press .contact img{width:93px;border-radius:22px;box-shadow:0 6px 24px #391c3333;margin-bottom:16px}
+.press .contact h2{font-size:25px}
+.press .contact a,.press .card a,.press .breadcrumbs a{color:#9e2858}
+.press .contact .btn{display:flex;justify-content:center;align-items:center;min-height:50px;padding:12px 16px;background:#391b36;color:#fff;text-align:center;border-radius:15px;line-height:1.27;margin:18px 0 4px;box-shadow:none;text-decoration:none}
+.press .contact a:hover,.press figure a:hover,.press .card a:hover{text-decoration:underline}
+.press .muted,.press .breadcrumbs{color:var(--muted);font-size:15px}
+.press .breadcrumbs{margin:9px 0 22px}
+.press .health-note{display:block;line-height:1.5;margin:12px 0 24px}
+.press footer{margin:20px auto;color:var(--muted);font-size:14px;padding:15px;text-align:center}
+@media(max-width:850px){.press .cover{grid-template-columns:68% auto}.press .art{background-position:right center,68% center;background-size:cover,cover}.press .copy{background:linear-gradient(90deg,#321630bb,#32163080 80%,transparent)}.press .meta small{margin-bottom:15px}.press .meta{gap:0}.press figcaption{display:block}.press figcaption a{display:flex;width:fit-content}}
+@media(max-width:670px){.press .cover,.press .details{display:block}.press .art{position:relative;aspect-ratio:2.55;background:url("assets/home/winter.webp") center 57%/cover}.press .copy{background:#381b36;padding:23px}.press .kit{padding:14px 17px;font-size:16px}.press .intro{font-size:16px;line-height:1.45;margin-bottom:17px}.press .langs{gap:0 15px}.press .guide-download{margin-bottom:17px}.press header{padding-top:16px}.press .meta{margin-top:27px}.press .meta h2{margin-bottom:9px}.press figure>a{border-radius:11px}.press figcaption{font-size:14px;line-height:1.35}.press .gallery{gap:12px;overflow-x:auto;display:flex;scroll-snap-type:x mandatory;padding:0 0 12px}.press figure{flex:0 0 min(68%,240px);scroll-snap-align:start}.press figcaption{display:flex;align-items:center;padding-top:6px}.press .details{margin-top:12px}}
+@media(prefers-color-scheme:dark){body.press{color:#f9f0f8;background:#170e19;--card:#291b2e;--text:#f9f0f8;--accent:#ffc0da;--muted:#d0bdcc;--line:#473848}.press .sheet,.press .card{background:var(--card)}.press .contact a,.press .card a,.press .breadcrumbs a{color:#ffc0da}.press .contact .btn{background:#ffc59e;color:#2d1027}}
+.press main.shell{padding:0}
+.press .kit span{min-width:0}
+.press .facts li:first-child{border-top:none;padding-top:0}
+.press .subtitle{font-size:15px;line-height:1.55;color:var(--muted)}
+.press .contact .brandline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.press .contact .brandline a{max-width:100%;font-size:15px}
+.press .brandline img{display:block;margin:0}
